@@ -1,0 +1,80 @@
+:root{
+  --bg1: #ff9fcc;
+  --bg2: #8a6bff;
+  --panel: rgba(255,255,255,0.06);
+  --muted: rgba(255,255,255,0.8);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background: linear-gradient(160deg,var(--bg1),var(--bg2));
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  padding:28px;
+}
+
+/* header */
+header{width:100%;max-width:960px;display:flex;flex-direction:column;align-items:center}
+h1{font-size:1.7rem; margin-bottom:10px}
+.hud{display:flex;gap:18px;font-weight:600;color:var(--muted)}
+
+/* board */
+#board-container{width:100%;display:flex;justify-content:center}
+#game-board{
+  background: var(--panel);
+  padding:14px;
+  border-radius:16px;
+  display:grid;
+  gap:8px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.4);
+}
+
+/* candy cell base */
+.cell{
+  width:60px;
+  height:60px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:grab;
+  user-select:none;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .18s;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25) inset;
+}
+
+/* distinct candy styles (solid + glossy gradient) */
+.c-red{background: radial-gradient(circle at 30% 30%, #ff9b9b 0%, #ff4b4b 40%, #d83b3b 100%);}
+.c-yellow{background: radial-gradient(circle at 30% 25%, #fff2a8 0%, #ffd14d 40%, #ffb300 100%);}
+.c-green{background: radial-gradient(circle at 30% 30%, #d4ffd6 0%, #66f27a 40%, #25c34b 100%);}
+.c-blue{background: radial-gradient(circle at 25% 25%, #cfe8ff 0%, #63b8ff 40%, #2b8cff 100%);}
+.c-purple{background: radial-gradient(circle at 30% 25%, #ecd4ff 0%, #b678ff 40%, #8a4bff 100%);}
+.c-orange{background: radial-gradient(circle at 30% 25%, #ffdfc2 0%, #ff9b4d 40%, #ff6a1a 100%);}
+
+/* empty placeholder (used momentarily during matches) */
+.empty{background: transparent; box-shadow:none; opacity:0}
+
+/* matched animation */
+.pop {
+  animation: popAnim .22s linear;
+}
+@keyframes popAnim {
+  from{ transform: scale(1); opacity:1 }
+  to{ transform: scale(1.25); opacity:0.15 }
+}
+
+/* controls */
+.controls{display:flex;gap:12px;align-items:center;margin-top:8px}
+button{padding:8px 12px;border-radius:8px;border:none;background:#fff;color:#5b2db1;font-weight:700;cursor:pointer}
+.message{margin-left:12px;color:#fff;font-weight:700}
+
+/* responsive */
+@media(max-width:520px){
+  .cell{width:44px;height:44px;border-radius:10px}
+  #game-board{gap:6px;padding:10px}
+}
